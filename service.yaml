@@ -1,0 +1,15 @@
+# Expose the application internally on port 80 in k3s
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: wil-app
+  namespace: dev
+spec:
+  selector:
+    app: wil-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8888
+  type: ClusterIP

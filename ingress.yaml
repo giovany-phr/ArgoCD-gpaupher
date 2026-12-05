@@ -1,0 +1,22 @@
+# Ingress for HTTP requests to be sent to the wil-app Service in namespace dev
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wil-app
+  namespace: dev
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: wil-app.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: wil-app
+            port:
+              number: 80
