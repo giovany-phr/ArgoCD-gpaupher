@@ -10,8 +10,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: wil-app.local
-    http:
+    - http:
       paths:
       - path: /
         pathType: Prefix
